@@ -1,7 +1,7 @@
 variable "location" {
   description = "Azure region for deployment"
   type        = string
-  default     = "uksouth"
+  default     = "northeurope"
 }
 
 variable "resource_group_name" {

@@ -27,14 +27,12 @@ resource "azurerm_mssql_firewall_rule" "allow_azure_services" {
 }
 
 resource "azurerm_mssql_database" "db" {
-  name                           = var.database_name
-  server_id                      = azurerm_mssql_server.sql.id
-  collation                      = "SQL_Latin1_General_CP1_CI_AS"
-  max_size_gb                    = 32
-  sku_name                       = "GP_S_Gen5_1"
-  min_capacity                   = 0.5
-  auto_pause_delay_in_minutes    = 60
-  use_free_limit                 = true
-  free_limit_exhaustion_behavior = "AutoPause"
-  storage_account_type           = "Local"
+  name                        = var.database_name
+  server_id                   = azurerm_mssql_server.sql.id
+  collation                   = "SQL_Latin1_General_CP1_CI_AS"
+  max_size_gb                 = 32
+  sku_name                    = "GP_S_Gen5_1"
+  min_capacity                = 0.5
+  auto_pause_delay_in_minutes = 60
+  storage_account_type        = "Local"
 }

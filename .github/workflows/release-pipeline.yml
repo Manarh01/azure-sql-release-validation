@@ -59,11 +59,9 @@ jobs:
             -DatabaseName $env:DB_NAME `
             -Username $env:SQL_ADMIN_LOGIN `
             -Password $env:SQL_ADMIN_PASSWORD
-
-          - name: Simulate validation failure (when enabled)
+      - name: Simulate validation failure (when enabled)
         if: ${{ inputs.simulate_failure }}
-        run: exit 1
-      
+        run: exit 1   
       - name: "Stage 3: Terraform Destroy (Guaranteed Cleanup)"
         if: always()
         working-directory: infra

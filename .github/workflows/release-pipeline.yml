@@ -2,6 +2,12 @@ name: Azure SQL Release Validation Pipeline
 
 on:
   workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: "Simulate DB validation failure to verify guaranteed teardown"
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   provision-validate-destroy:
@@ -54,6 +60,10 @@ jobs:
             -Username $env:SQL_ADMIN_LOGIN `
             -Password $env:SQL_ADMIN_PASSWORD
 
+          - name: Simulate validation failure (when enabled)
+        if: ${{ inputs.simulate_failure }}
+        run: exit 1
+      
       - name: "Stage 3: Terraform Destroy (Guaranteed Cleanup)"
         if: always()
         working-directory: infra

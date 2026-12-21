@@ -27,3 +27,8 @@ variable "database_name" {
   type        = string
   default     = "ReleaseValidationDb"
 }
+
+variable "runner_ip" {
+  description = "Public IPv4 address of the GitHub Actions runner"
+  type        = string
+}

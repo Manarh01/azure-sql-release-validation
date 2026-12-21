@@ -30,6 +30,12 @@ jobs:
         with:
           terraform_wrapper: false
 
+      - name: Detect GitHub Runner Public IP
+        run: |
+          RUNNER_IP=$(curl -4 -s https://api.ipify.org)
+          echo "TF_VAR_runner_ip=$RUNNER_IP" >> $GITHUB_ENV
+          echo "Detected runner IP: $RUNNER_IP"
+      
       - name: "Stage 1: Terraform Init & Validate"
         working-directory: infra
         run: |
@@ -40,6 +46,7 @@ jobs:
         working-directory: infra
         run: |
           terraform apply -auto-approve
+          sleep 30
           echo "SQL_SERVER_FQDN=$(terraform output -raw sql_server_fqdn)" >> $GITHUB_ENV
           echo "DB_NAME=$(terraform output -raw database_name)" >> $GITHUB_ENV
           echo "SQL_ADMIN_LOGIN=$(terraform output -raw sql_admin_login)" >> $GITHUB_ENV

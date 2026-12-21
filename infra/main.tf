@@ -36,3 +36,10 @@ resource "azurerm_mssql_database" "db" {
   auto_pause_delay_in_minutes = 60
   storage_account_type        = "Local"
 }
+
+resource "azurerm_mssql_firewall_rule" "github_runner" {
+  name             = "AllowGitHubRunner"
+  server_id        = azurerm_mssql_server.sql.id
+  start_ip_address = var.runner_ip
+  end_ip_address   = var.runner_ip
+}

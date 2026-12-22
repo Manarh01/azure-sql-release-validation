@@ -1,6 +1,12 @@
 name: Azure SQL Release Validation Pipeline
 
 on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'database/**'
+      - 'infra/**'
+      - '.github/workflows/release-pipeline.yml'
   workflow_dispatch:
     inputs:
       simulate_failure:
